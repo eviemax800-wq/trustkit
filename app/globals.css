@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer theme {
+  :root {
+    --color-background: oklch(100% 0 0);
+    --color-foreground: oklch(15% 0 0);
+    --color-primary: oklch(65% 0.25 285);
+    --color-primary-foreground: oklch(100% 0 0);
+    --radius: 0.5rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background: oklch(15% 0 0);
+      --color-foreground: oklch(98% 0 0);
+    }
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgb(255 255 255 / 0.2);
+  }
+  
+  .glass-dark {
+    background: rgb(0 0 0 / 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgb(0 0 0 / 0.2);
+  }
+  
+  .gradient-primary {
+    background: linear-gradient(to right, rgb(124 58 237), rgb(79 70 229));
+  }
+  
+  .gradient-secondary {
+    background: linear-gradient(to right, rgb(236 72 153), rgb(124 58 237));
+  }
+  
+  .text-gradient {
+    background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, rgb(124 58 237), rgb(79 70 229));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(124 58 237 / 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(124 58 237 / 0.5);
+}
